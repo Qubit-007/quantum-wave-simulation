@@ -5,7 +5,7 @@
 > **[Read the Full Research Paper (PDF)](paper/Wave-gen-with-FNO.pdf)**
 
 > [!NOTE]
-> **Repository Scope & Private Engine Notice:** The active engine source code, C99 propagators, training pipelines, and trained model checkpoints (`Wave-gen-with-FNO`) are maintained in a private repository. This public showcase repository hosts the verified research paper, visual proof figures, benchmark results, and the early legacy v1 prototypes in [`Quantum_wave_simulation/`](Quantum_wave_simulation/).
+> **Repository Scope & Private Engine Notice:** The active engine source code, C99 propagators, training pipelines, and trained model checkpoints (`Wave-gen-with-FNO`) are maintained in a private repository. This public showcase repository hosts the verified research paper, visual proof figures, and benchmark results.
 
 ---
 
@@ -67,9 +67,9 @@
 
 ---
 
-## Architecture & Evolution Story (`1D → 2D → Quantum Chunks → N = 30 Server-Chunks`)
+## Architecture & Evolution Story (Early Prototypes → Quantum Chunks → `N = 30` Server-Chunks)
 
-1. **Early 1D & 2D Autoregressive Prototypes (Legacy v1):** Initial experiments attempted to predict 1D/2D wave functions step-by-step via autoregressive FNO rollouts. Even when assisted by small-step Strang SSFM hints, iterative feedback accumulated phase and amplitude drift over long horizons.
+1. **Early 1D & 2D Autoregressive Prototypes:** Initial experiments attempted to predict 1D/2D wave functions step-by-step via autoregressive FNO rollouts. Even when assisted by small-step Strang SSFM hints, iterative feedback accumulated phase and amplitude drift over long horizons.
 2. **Direct Single-Jump Prediction + Physics Anchoring:** Shifting to **direct single-jump prediction (`T ≤ 0.50`)** eliminated autoregressive compounding error. Each jump is anchored by ultra-fast **C99 Heller Gaussian analytical hints** (`~4–7 ms`) combined with an active-chunk **`S2_halo` split-step baseline** and quadratic **$T^2$ gating** so the neural correction vanishes smoothly as $T \to 0$.
 3. **Personal Physics Losses & Orthogonal Color Hats:** Layer-specific ("personal") physics losses supervise intermediate spectral representations directly, while **detached Gram–Schmidt orthogonal Color Hats** (evolved from earlier spinor/frequency-hat formulations, with spin temporarily isolated) maintain `98.2%` multi-particle identity separation (`98.3%–99.6%` at `T = 0.10`) without cross-particle entanglement leakage.
 4. **Ongoing `N = 30` Server-Chunks Scale-Up (`server_chunks/`):** Inspired by Minecraft server chunk loading, the next-generation architecture dynamically activates only occupied `64×64` player chunks across `192×192` worlds in **one single pass**. Locally verified at **`2.05 GB` peak VRAM** (`B = 1, N = 30, bf16 + gradient checkpointing`), achieving **`0.03%` World $L^2$ at `T = 0.10`** (**`3.4×` faster**) and **`1.32%` World $L^2$ at `T = 0.50`** (**`8.2×` faster** than exact `192×192` SSFM), now scaling up on Colab GPUs.
@@ -89,15 +89,10 @@ While the current engine targets 2D wave-packet dynamics, customized 2D surrogat
 
 ---
 
-## Code Availability, Legacy v1 Archive & Acknowledgments
+## Code Availability & Acknowledgments
 
 ### Code Availability
 The active `Wave-gen-with-FNO` engine (chunked FNO architectures, C99 propagators, `server_chunks/` scaling scripts, and trained checkpoints) is kept private while research and `N = 30` scaling continue. Access to code or checkpoints may be requested for reasonable academic collaboration by contacting **Harshul Mehta** (`harshulmehta77@gmail.com`).
-
-### Legacy v1 Archive (`Quantum_wave_simulation/`)
-All early 1D/2D numerical SSFM scripts and initial FNO experiments remain preserved intact under [`Quantum_wave_simulation/`](Quantum_wave_simulation/) for historical continuity:
-- `01_single_barrier.py`, `02_quantum_prisoner.py`, `03_wave_probability.py` — Early PyTorch SSFM numerical barrier/well wave-packet visualizers.
-- `04_initial_psi.py`, `01_FNO_TRY.py`, `Data.py`, `Fine tune test.py`, `PsiAsInput.py`, `wave_generator_fno_03.pth`, `requirements.txt` — Early v1 FNO prototypes and initial wave-generation checkpoints.
 
 ### Acknowledgments
 Developed by **Harshul Mehta** ([@Qubit-007](https://github.com/Qubit-007)) with engineering, benchmarking, and paper-drafting collaboration via **Google Antigravity** (`Orchestrator`).
